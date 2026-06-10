@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Draw handwritten digits, recognize them, and see arithmetic results — a Friday DSC club showcase project.">
+    <title>Digit Arithmetic — Friday DSC</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="page">
+        <header class="site-header">
+            <span class="eyebrow">Friday DSC</span>
+            <h1>Digit Arithmetic</h1>
+            <p class="tagline">Draw a digit, see it recognized, do the math.</p>
+        </header>
+
+        <main class="workspace">
+            <!-- First digit panel -->
+            <section class="digit-panel" id="digit-card-a">
+                <div class="panel-head">
+                    <h2 class="panel-title">First digit</h2>
+                    <div class="mode-switch" id="toggle-a">
+                        <button class="mode-btn active" data-mode="draw" data-target="a" id="toggle-draw-a">Draw</button>
+                        <button class="mode-btn" data-mode="upload" data-target="a" id="toggle-upload-a">Upload</button>
+                    </div>
+                </div>
+
+                <div class="canvas-area" id="canvas-wrapper-a">
+                    <canvas id="canvas-a" width="280" height="280"></canvas>
+                    <div class="toolbar">
+                        <div class="brush-group">
+                            <label for="brush-size-a">Size</label>
+                            <input type="range" id="brush-size-a" min="4" max="30" value="14" class="range-input">
+                            <output class="brush-value" id="brush-value-a">14px</output>
+                        </div>
+                        <button class="btn-tool" id="clear-a">Clear</button>
+                    </div>
+                </div>
+
+                <div class="upload-area hidden" id="upload-wrapper-a">
+                    <div class="drop-zone" id="drop-zone-a">
+                        <p class="drop-text">Drop an image here, or <label class="browse-link" for="file-input-a">browse</label></p>
+                        <input type="file" id="file-input-a" accept="image/png,image/jpeg" hidden>
+                    </div>
+                    <img id="preview-a" class="preview-img hidden" alt="Preview">
+                    <button class="btn-tool hidden" id="clear-upload-a">Remove</button>
+                </div>
+
+                <button class="recognize-btn" id="recognize-a">Recognize</button>
+
+                <div class="digit-readout" id="result-a">
+                    <span class="readout-label">Recognized as</span>
+                    <span class="readout-digit" id="digit-value-a">?</span>
+                </div>
+            </section>
+
+            <!-- Connector -->
+            <div class="connector">
+                <span class="connector-glyph">&amp;</span>
+            </div>
+
+            <!-- Second digit panel -->
+            <section class="digit-panel" id="digit-card-b">
+                <div class="panel-head">
+                    <h2 class="panel-title">Second digit</h2>
+                    <div class="mode-switch" id="toggle-b">
+                        <button class="mode-btn active" data-mode="draw" data-target="b" id="toggle-draw-b">Draw</button>
+                        <button class="mode-btn" data-mode="upload" data-target="b" id="toggle-upload-b">Upload</button>
+                    </div>
+                </div>
+
+                <div class="canvas-area" id="canvas-wrapper-b">
+                    <canvas id="canvas-b" width="280" height="280"></canvas>
+                    <div class="toolbar">
+                        <div class="brush-group">
+                            <label for="brush-size-b">Size</label>
+                            <input type="range" id="brush-size-b" min="4" max="30" value="14" class="range-input">
+                            <output class="brush-value" id="brush-value-b">14px</output>
+                        </div>
+                        <button class="btn-tool" id="clear-b">Clear</button>
+                    </div>
+                </div>
+
+                <div class="upload-area hidden" id="upload-wrapper-b">
+                    <div class="drop-zone" id="drop-zone-b">
+                        <p class="drop-text">Drop an image here, or <label class="browse-link" for="file-input-b">browse</label></p>
+                        <input type="file" id="file-input-b" accept="image/png,image/jpeg" hidden>
+                    </div>
+                    <img id="preview-b" class="preview-img hidden" alt="Preview">
+                    <button class="btn-tool hidden" id="clear-upload-b">Remove</button>
+                </div>
+
+                <button class="recognize-btn" id="recognize-b">Recognize</button>
+
+                <div class="digit-readout" id="result-b">
+                    <span class="readout-label">Recognized as</span>
+                    <span class="readout-digit" id="digit-value-b">?</span>
+                </div>
+            </section>
+        </main>
+
+        <!-- Arithmetic results displayed as equations -->
+        <section class="results-section" id="arithmetic-section">
+            <h2 class="results-heading">Results</h2>
+            <p class="results-hint" id="arithmetic-hint">Recognize both digits to see results</p>
+            <div class="equation-list" id="results-grid">
+                <div class="equation" id="tile-add">
+                    <span class="eq-val eq-a placeholder">?</span>
+                    <span class="eq-op">+</span>
+                    <span class="eq-val eq-b placeholder">?</span>
+                    <span class="eq-sign">=</span>
+                    <span class="eq-answer" id="result-add">—</span>
+                </div>
+                <div class="equation" id="tile-sub">
+                    <span class="eq-val eq-a placeholder">?</span>
+                    <span class="eq-op">−</span>
+                    <span class="eq-val eq-b placeholder">?</span>
+                    <span class="eq-sign">=</span>
+                    <span class="eq-answer" id="result-sub">—</span>
+                </div>
+                <div class="equation" id="tile-mul">
+                    <span class="eq-val eq-a placeholder">?</span>
+                    <span class="eq-op">×</span>
+                    <span class="eq-val eq-b placeholder">?</span>
+                    <span class="eq-sign">=</span>
+                    <span class="eq-answer" id="result-mul">—</span>
+                </div>
+                <div class="equation" id="tile-div">
+                    <span class="eq-val eq-a placeholder">?</span>
+                    <span class="eq-op">÷</span>
+                    <span class="eq-val eq-b placeholder">?</span>
+                    <span class="eq-sign">=</span>
+                    <span class="eq-answer" id="result-div">—</span>
+                </div>
+                <div class="equation" id="tile-mod">
+                    <span class="eq-val eq-a placeholder">?</span>
+                    <span class="eq-op">%</span>
+                    <span class="eq-val eq-b placeholder">?</span>
+                    <span class="eq-sign">=</span>
+                    <span class="eq-answer" id="result-mod">—</span>
+                </div>
+            </div>
+        </section>
+
+        <footer class="site-footer">
+            <p>Built for the Friday DSC showcase</p>
+        </footer>
+    </div>
+
+    <script src="/static/js/app.js"></script>
+</body>
+</html>
